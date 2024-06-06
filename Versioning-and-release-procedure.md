@@ -20,15 +20,14 @@ AVR-LibC uses a two-dot version numbering.
 
 <h2>Run autotools build</h2>
 
-* `cd src`
 * `./bootstrap`
-* `./configure --enable-doc` – also prepare for docs
+* `./configure --build=`./config.guess` --host=avr --enable-doc` – also prepare for docs
 * `make distcheck` – on *BSD, use GNU make
 * result: `avr-libc-`_version_`.tar.gz`
 
 <h2>Build docs</h2>
 
-*  `cd [src/]doc`
+*  `cd doc/api`
 *  `make` – on *BSD, use GNU make
 *  result: `avr-libc-user-manual-_version_.pdf`, `avr-libc-user-manual-_version_/`
 *  keep them somewhere for later
