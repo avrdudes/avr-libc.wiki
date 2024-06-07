@@ -23,7 +23,7 @@ AVR-LibC uses a two-dot version numbering.
 * `./bootstrap`
 * `./configure --build=`./config.guess` --host=avr --enable-doc` – also prepare for docs
 * `make distcheck` – on *BSD, use GNU make
-* result: `avr-libc-`_version_`.tar.gz`
+* result: `avr-libc-`_version_`.tar.bz2`
 
 <h2>Build docs</h2>
 
@@ -64,7 +64,5 @@ there from a branch named `onlinedocs`.
 
 <h2>Verify and sign the release archives</h2>
 
-* download source archives (`.tar.gz` and `.zip`) from Github release area
-* verify they are correct (unpack, and compare against local tree ...)
-* `gpg --sign --detach` for both archives
-* include GPG signatures in release assets
+* `gpg --sign --detach` for the source archive (`.tar.bz2`)
+* include GPG signature in release assets
