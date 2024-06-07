@@ -13,7 +13,7 @@ AVR-LibC uses a two-dot version numbering.
 ### Update version info
 
 *  `configure.ac`:
-  * comment out `avr_libc_revision_suffix` (minor version should have been bumped already)
+  * blank out `avr_libc_revision_suffix` (minor version should have been bumped already)
   * bump `avr_libc_reldate`
 *  `NEWS` – "changes since <oldvers>" => "changes in <newvers>"
 *  `git commit -a`
