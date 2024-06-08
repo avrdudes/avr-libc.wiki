@@ -15,7 +15,7 @@ AVR-LibC uses a two-dot version numbering.
 *  `configure.ac`:
   * blank out `avr_libc_revision_suffix` (minor version should have been bumped already)
   * bump `avr_libc_reldate`
-*  `NEWS` – "changes since <oldvers>" => "changes in <newvers>"
+*  `NEWS` – "changes since <oldvers>" => "changes in <newvers>", bump release
 *  `git commit -a`
 
 <h2>Run autotools build</h2>
