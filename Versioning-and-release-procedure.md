@@ -59,6 +59,7 @@ Official documentation is located on Github pages, and automatically updated
 there from a branch named `onlinedocs`.
 
 * `git checkout onlinedocs`
+* `cp LICENSE docs/LICENSE.txt`
 * (explain more later)
 * `git checkout main` – just don't forget to switch away from the docs branch
 
