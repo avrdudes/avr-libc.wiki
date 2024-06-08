@@ -39,15 +39,29 @@ If all went well so far:
 <h2>Tag and push it</h2>
 
 * `git tag avr-libc-`_newvers_-release (use underscores between numbers)
-* `git push --tags`
-* (Explain here how to upload)
+* `git push; git push --tags`
+
+<h2>Verify and sign the release archives</h2>
+
+* `gpg --sign --detach` for the source archive (`.tar.bz2`)
+
+<h2>Upload</h2>
+
+* go to Github "code" page
+* press "Create a new release"
+* select appropriate tag
+* set title to "AVR-LibC _newvers_ released"
+* a bit of description
+* select the release tarball and GPG signature for uploading
+* publish release
+* Github also adds "Source code" archives, based on the tag chosen
 
 <h1>3. Post-release actions</h1>
 
 <h2>Update version info for post-release</h2>
 
-* `src/configure.ac`
-  * reactivate `avr_libc_revision_suffix`
+* `configure.ac`
+  * set `avr_libc_revision_suffix` to `git`
   * bump `avr_libc_reldate` again
 * `NEWS`: add template lines for "changes since <newvers>"
 * `git commit -a`
@@ -60,10 +74,12 @@ there from a branch named `onlinedocs`.
 
 * `git checkout onlinedocs`
 * `cp LICENSE docs/LICENSE.txt`
-* (explain more later)
+* `cd doc/api; tar -cjf avr-libc-user-manual-`_version_`.tar.bz2 avr-libc-user-manual-`_version_`; cd ../..`
+* `cp doc/api/avr-libc-user-manual-`_version_`.tar.bz2 docs`
+* `cp doc/api/avr-libc-user-manual-`_version_`.pdf docs`
+* `cd docs; tar xf avr-libc-user-manual-`_version_`.tar.bz2; cd ..`
+* `git add -f docs/avr-libc-user-manual-`_version_`*`
+* `$EDITOR docs/index.html` – include new documentation, update link target of "Most recent" entry
+* `git add docs/index.html; git commit; git push`
 * `git checkout main` – just don't forget to switch away from the docs branch
 
-<h2>Verify and sign the release archives</h2>
-
-* `gpg --sign --detach` for the source archive (`.tar.bz2`)
-* include GPG signature in release assets
