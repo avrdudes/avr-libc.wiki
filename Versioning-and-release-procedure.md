@@ -63,6 +63,7 @@ If all went well so far:
 * `configure.ac`
   * set `avr_libc_revision_suffix` to `git`
   * bump `avr_libc_reldate` again
+  * bump `avr_libc_minor`
 * `NEWS`: add template lines for "changes since <newvers>"
 * `git commit -a`
 * `git push`
