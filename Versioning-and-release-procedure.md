@@ -15,13 +15,13 @@ AVR-LibC uses a two-dot version numbering.
 *  `configure.ac`:
   * blank out `avr_libc_revision_suffix` (minor version should have been bumped already)
   * bump `avr_libc_reldate`
-*  `NEWS` – "changes since <oldvers>" => "changes in <newvers>", bump release
+*  `NEWS.md` – "changes since <oldvers>" => "changes in <newvers>", bump release
 *  `git commit -a`
 
 <h2>Run autotools build</h2>
 
 * `./bootstrap`
-* `./configure --build=``./config.guess`` --host=avr --enable-doc` – also prepare for docs
+* `./configure --build=$(./config.guess) --host=avr --enable-doc` – also prepare for docs
 * `make distcheck` – on *BSD, use GNU make
 * result: `avr-libc-`_version_`.tar.bz2`
 
@@ -64,7 +64,7 @@ If all went well so far:
   * set `avr_libc_revision_suffix` to `git`
   * bump `avr_libc_reldate` again
   * bump `avr_libc_minor`
-* `NEWS`: add template lines for "changes since <newvers>"
+* `NEWS.md`: add template lines for "changes since <newvers>"
 * `git commit -a`
 * `git push`
 
