@@ -75,7 +75,7 @@ there from a branch named `onlinedocs`.
 
 * `git checkout onlinedocs`
 * `git merge main`
-* `cp LICENSE docs/LICENSE.txt`
+* `cp LICENSE docs/LICENSE.txt && git add docs/LICENSE.txt`
 * `cd doc/api; tar -cjf avr-libc-user-manual-`_version_`.tar.bz2 avr-libc-user-manual-`_version_`; cd ../..`
 * `cp doc/api/avr-libc-user-manual-`_version_`.tar.bz2 docs`
 * `cp doc/api/avr-libc-user-manual-`_version_`.pdf docs`
