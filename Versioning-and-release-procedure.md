@@ -85,3 +85,18 @@ there from a branch named `onlinedocs`.
 * `git add docs/index.html; git commit; git push`
 * `git checkout main` – just don't forget to switch away from the docs branch
 
+As a git aside, you can use a git worktree for the `onlinedocs` branch when you don't want to switch branches back and forth. In the top git folder (where `.git` lives), run:
+```
+git fetch <repo> <branch>
+git branch <branch> FETCH_HEAD
+git worktree add ../<dirname> <branch>
+```
+and do all work on `<branch>` in folder `../<dirname>`. When you don't need the worktree any more:
+```
+git worktree remove ../<dirname>
+```
+In order to update, run git commands in `../<dirname>` as usual:
+```
+git pull <repo> <branch>
+```
+
